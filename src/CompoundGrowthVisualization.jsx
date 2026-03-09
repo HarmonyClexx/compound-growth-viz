@@ -52,7 +52,7 @@ const CompoundGrowthVisualization = () => {
           Compound Growth Visualization
         </h1>
         <p className="text-lg text-gray-600">
-          Formula: {initialValue} × (1 + {(growthRate * 100).toFixed(1)}%)<sup>{days}</sup>
+          Formula: {initialValue} × ({1+growthRate})<sup>{days}</sup>
         </p>
       </div>
 
@@ -168,9 +168,9 @@ const CompoundGrowthVisualization = () => {
               scale={showLogScale ? 'log' : 'linear'}
               domain={showLogScale ? ['auto', 'auto'] : [0, 'dataMax']}
               tickFormatter={(value) => {
-                if (value >= 1000000) return `$${(value/1000000).toFixed(2)}M`;
-                if (value >= 1000) return `$${(value/1000).toFixed(2)}K`;
-                return `$${value.toFixed(2)}`;
+                if (value >= 1000000) return `R${(value/1000000).toFixed(2)}M`;
+                if (value >= 1000) return `R${(value/1000).toFixed(2)}K`;
+                return `R${value.toFixed(2)}`;
               }}
               label={{ value: 'Value (R)', angle: -90, position: 'insideLeft' }}
             />
